@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import './App.css'
 import { calculatePriorityScore, knapsack01 } from './utils/optimizer'
 import { playTapSound, playSuccessChime, playAlertSound } from './utils/sounds'
@@ -85,6 +85,7 @@ function App() {
   const [syncStatus, setSyncStatus] = useState('idle'); // idle, syncing, success, error
   const [syncMessage, setSyncMessage] = useState('');
   const [showSettingsModal, setShowSettingsModal] = useState(false);
+  const initialPullDone = useRef(false);
 
   // --- UI State ---
   const [activeTab, setActiveTab] = useState('wishlist'); // wishlist, optimize, analytics
@@ -180,12 +181,23 @@ function App() {
       setSyncStatus('error');
       setSyncMessage('Pull failed: ' + error.message);
       playAlertSound();
+    } finally {
+      initialPullDone.current = true;
     }
   };
 
+  // --- Auto-Pull from Google Sheets on Mount ---
+  useEffect(() => {
+    if (sheetUrl && !initialPullDone.current) {
+      pullFromGoogleSheets(sheetUrl);
+    } else if (!sheetUrl) {
+      initialPullDone.current = true;
+    }
+  }, [sheetUrl]);
+
   // --- Auto Sync Effect (Debounced) ---
   useEffect(() => {
-    if (sheetUrl) {
+    if (sheetUrl && initialPullDone.current) {
       const timer = setTimeout(() => {
         pushToGoogleSheets(wishes, sheetUrl);
       }, 2000);
@@ -1007,6 +1019,7 @@ function App() {
                 className="btn-primary" 
                 onClick={() => {
                   playSuccessChime();
+                  initialPullDone.current = false;
                   setSheetUrl(tempSheetUrl);
                   setShowSettingsModal(false);
                 }}
