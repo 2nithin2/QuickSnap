@@ -508,7 +508,7 @@ function App() {
             className={`hotspot-btn ${currentDay === 1 ? 'active' : ''}`}
             onClick={() => { playTapSound(); setCurrentDay(1); }}
           >
-            Day 1 (Add Car, Bike)
+            5 Jul (Demo)
           </button>
           <button 
             className={`hotspot-btn ${currentDay === 3 ? 'active' : ''}`}
@@ -520,7 +520,7 @@ function App() {
             className={`hotspot-btn ${currentDay === 8 ? 'active' : ''}`}
             onClick={() => { playTapSound(); setCurrentDay(8); }}
           >
-            Day 8 (Bike Rep 2)
+            19 July (Bike)
           </button>
           <button 
             className={`hotspot-btn ${currentDay === 15 ? 'active' : ''}`}
