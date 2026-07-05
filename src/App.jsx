@@ -256,7 +256,7 @@ function App() {
       const activeLogs = wish.logs.filter(log => {
         if (currentDay <= 10000000) {
           // Simulated mode
-          if (log.day !== undefined) {
+          if (log.day !== undefined && typeof log.day === 'number') {
             return log.day <= currentDay;
           }
           return log.timestamp <= Date.now();
@@ -315,7 +315,7 @@ function App() {
       cost: Number(newWishCost),
       logs: [
         {
-          day: isRealTime ? undefined : currentDay,
+          day: isRealTime ? formatDate(new Date()) : currentDay,
           timestamp: Date.now(),
           dateStr: isRealTime ? formatDate(new Date()) : `Day ${currentDay}`,
           emotion: newWishEmotion,
@@ -356,7 +356,7 @@ function App() {
           logs: [
             ...wish.logs,
             {
-              day: isRealTime ? undefined : currentDay,
+              day: isRealTime ? formatDate(new Date()) : currentDay,
               timestamp: Date.now(),
               dateStr: isRealTime ? formatDate(new Date()) : `Day ${currentDay}`,
               emotion: reminderEmotion,
