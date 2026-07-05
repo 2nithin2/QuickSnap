@@ -17,11 +17,16 @@ export function calculatePriorityScore(item, currentDay, weight_a = 10, weight_b
   const firstLogged = Number(item.firstLoggedDay) || 1;
   
   let daysHeld = 0;
+  const refDay = currentDay > 10000000 ? Date.now() : currentDay;
   if (firstLogged > 10000000) {
-    const diffMs = Math.max(0, currentDay - firstLogged);
+    const diffMs = Math.max(0, refDay - firstLogged);
     daysHeld = Math.floor(diffMs / (1000 * 60 * 60 * 24));
   } else {
-    daysHeld = Math.max(0, currentDay - firstLogged);
+    if (currentDay > 10000000) {
+      daysHeld = 0;
+    } else {
+      daysHeld = Math.max(0, refDay - firstLogged);
+    }
   }
   
   const score = (reps * weight_a) + (daysHeld * weight_b);
@@ -40,12 +45,11 @@ export function calculatePriorityScore(item, currentDay, weight_a = 10, weight_b
  * @returns {Array} Selected wish items
  */
 export function knapsack01(items, currentDay, maxCapacity, weight_a = 10, weight_b = 1) {
-  // Only include items that were logged on or before the current day,
-  // and whose cost is positive and less than or equal to the budget.
+  // Only include items whose cost is positive and less than or equal to the budget.
+  // The items array is already pre-filtered for the active currentDay view in the component.
   const validItems = items.filter(item => {
     const cost = Number(item.cost) || 0;
-    const firstLogged = Number(item.firstLoggedDay) || 1;
-    return firstLogged <= currentDay && cost > 0 && cost <= maxCapacity;
+    return cost > 0 && cost <= maxCapacity;
   });
 
   if (validItems.length === 0 || maxCapacity <= 0) return [];

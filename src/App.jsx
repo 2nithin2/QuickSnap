@@ -254,11 +254,19 @@ function App() {
     .map(wish => {
       // Filter logs that occurred on or before currentDay
       const activeLogs = wish.logs.filter(log => {
-        if (log.timestamp) {
-          const compareTime = currentDay > 10000000 ? currentDay : Date.now();
-          return log.timestamp <= compareTime;
+        if (currentDay <= 10000000) {
+          // Simulated mode
+          if (log.day !== undefined) {
+            return log.day <= currentDay;
+          }
+          return log.timestamp <= Date.now();
+        } else {
+          // Real-time mode
+          if (log.timestamp) {
+            return log.timestamp <= Date.now();
+          }
+          return true; // Show walkthrough logs in real-time mode
         }
-        return log.day <= currentDay;
       });
       if (activeLogs.length === 0) return null; // wish doesn't exist yet
 
@@ -267,7 +275,12 @@ function App() {
         const timeB = b.timestamp || b.day;
         return timeB - timeA;
       });
-      const firstLoggedDay = Math.min(...activeLogs.map(l => l.timestamp || l.day));
+      const firstLoggedDay = Math.min(...activeLogs.map(l => {
+        if (currentDay <= 10000000 && l.day !== undefined) {
+          return l.day;
+        }
+        return l.timestamp || l.day;
+      }));
       const repetitionCount = activeLogs.length;
       
       const itemWithReps = {
@@ -560,11 +573,16 @@ function App() {
                 processedWishes.map(wish => {
                   const isExpanded = !!expandedTimelines[wish.id];
                   let daysHeld = 0;
+                  const refDay = currentDay > 10000000 ? Date.now() : currentDay;
                   if (wish.firstLoggedDay > 10000000) {
-                    const diffMs = Math.max(0, currentDay - wish.firstLoggedDay);
+                    const diffMs = Math.max(0, refDay - wish.firstLoggedDay);
                     daysHeld = Math.floor(diffMs / (1000 * 60 * 60 * 24));
                   } else {
-                    daysHeld = Math.max(0, currentDay - wish.firstLoggedDay);
+                    if (currentDay > 10000000) {
+                      daysHeld = 0;
+                    } else {
+                      daysHeld = Math.max(0, currentDay - wish.firstLoggedDay);
+                    }
                   }
                   
                   return (
