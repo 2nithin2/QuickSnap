@@ -315,9 +315,9 @@ function App() {
       cost: Number(newWishCost),
       logs: [
         {
-          day: isRealTime ? formatDate(new Date()) : currentDay,
+          day: isRealTime ? formatDate(new Date()) : 1,
           timestamp: Date.now(),
-          dateStr: isRealTime ? formatDate(new Date()) : `Day ${currentDay}`,
+          dateStr: isRealTime ? formatDate(new Date()) : `Day 1`,
           emotion: newWishEmotion,
           note: newWishNote || 'Logged initial need'
         }
