@@ -16,8 +16,13 @@ export function calculatePriorityScore(item, currentDay, weight_a = 10, weight_b
   const reps = Number(item.repetitionCount) || 1;
   const firstLogged = Number(item.firstLoggedDay) || 1;
   
-  // Calculate days held: currentDay - firstLogged
-  const daysHeld = Math.max(0, currentDay - firstLogged);
+  let daysHeld = 0;
+  if (firstLogged > 10000000) {
+    const diffMs = Math.max(0, currentDay - firstLogged);
+    daysHeld = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+  } else {
+    daysHeld = Math.max(0, currentDay - firstLogged);
+  }
   
   const score = (reps * weight_a) + (daysHeld * weight_b);
   return score;

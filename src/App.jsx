@@ -12,6 +12,27 @@ const EMOTIONS = [
   { emoji: '🧘', label: 'Calm/Mindful' }
 ];
 
+// Format date and time
+const formatDate = (date) => {
+  return date.toLocaleString('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true
+  });
+};
+
+const formatShortDate = (timestamp) => {
+  if (!timestamp) return '';
+  const date = new Date(timestamp);
+  return date.toLocaleString('en-IN', {
+    day: '2-digit',
+    month: 'short'
+  });
+};
+
 // Initial walkthrough dataset matching the user's specification
 const initialWalkthroughWishes = [
   {
@@ -55,12 +76,12 @@ function App() {
   // --- Persistent State ---
   const [wishes, setWishes] = useState(() => {
     const saved = localStorage.getItem('quicksnap_wishes');
-    return saved ? JSON.parse(saved) : initialWalkthroughWishes;
+    return saved ? JSON.parse(saved) : [];
   });
 
   const [currentDay, setCurrentDay] = useState(() => {
     const saved = localStorage.getItem('quicksnap_current_day');
-    return saved ? Number(saved) : 28; // default to day 28 as per walkthrough end
+    return saved ? Number(saved) : Date.now();
   });
 
   const [budget, setBudget] = useState(() => {
@@ -232,11 +253,21 @@ function App() {
   const processedWishes = wishes
     .map(wish => {
       // Filter logs that occurred on or before currentDay
-      const activeLogs = wish.logs.filter(log => log.day <= currentDay);
+      const activeLogs = wish.logs.filter(log => {
+        if (log.timestamp) {
+          const compareTime = currentDay > 10000000 ? currentDay : Date.now();
+          return log.timestamp <= compareTime;
+        }
+        return log.day <= currentDay;
+      });
       if (activeLogs.length === 0) return null; // wish doesn't exist yet
 
-      const sortedLogs = [...activeLogs].sort((a, b) => b.day - a.day); // newest first for display
-      const firstLoggedDay = Math.min(...activeLogs.map(l => l.day));
+      const sortedLogs = [...activeLogs].sort((a, b) => {
+        const timeA = a.timestamp || a.day;
+        const timeB = b.timestamp || b.day;
+        return timeB - timeA;
+      });
+      const firstLoggedDay = Math.min(...activeLogs.map(l => l.timestamp || l.day));
       const repetitionCount = activeLogs.length;
       
       const itemWithReps = {
@@ -264,13 +295,16 @@ function App() {
       return;
     }
 
+    const isRealTime = currentDay > 10000000;
     const newWish = {
       id: 'wish-' + Date.now(),
       name: newWishName,
       cost: Number(newWishCost),
       logs: [
         {
-          day: currentDay,
+          day: isRealTime ? undefined : currentDay,
+          timestamp: Date.now(),
+          dateStr: isRealTime ? formatDate(new Date()) : `Day ${currentDay}`,
           emotion: newWishEmotion,
           note: newWishNote || 'Logged initial need'
         }
@@ -301,6 +335,7 @@ function App() {
     e.preventDefault();
     if (!reminderTargetWish) return;
 
+    const isRealTime = currentDay > 10000000;
     const updatedWishes = wishes.map(wish => {
       if (wish.id === reminderTargetWish.id) {
         return {
@@ -308,7 +343,9 @@ function App() {
           logs: [
             ...wish.logs,
             {
-              day: currentDay,
+              day: isRealTime ? undefined : currentDay,
+              timestamp: Date.now(),
+              dateStr: isRealTime ? formatDate(new Date()) : `Day ${currentDay}`,
               emotion: reminderEmotion,
               note: reminderNote || 'Still thinking about this'
             }
@@ -415,9 +452,18 @@ function App() {
         <div className="sim-header">
           <div className="sim-title">
             <span>📅</span>
-            <span>Simulated Time Sandbox</span>
+            <span>{currentDay > 10000000 ? 'Real Time Mode (Active)' : 'Simulated Time Sandbox'}</span>
           </div>
           <div className="sim-actions">
+            {currentDay <= 10000000 && (
+              <button 
+                className="btn-sim-reset" 
+                style={{ background: 'var(--primary)', color: 'white', borderColor: 'var(--primary)' }}
+                onClick={() => { playTapSound(); setCurrentDay(Date.now()); }}
+              >
+                🕒 Switch to Real Time
+              </button>
+            )}
             <button className="btn-sim-reset" onClick={handleResetWalkthrough}>
               🔄 Reset to Demo
             </button>
@@ -429,13 +475,15 @@ function App() {
             type="range" 
             min="1" 
             max="30" 
-            value={currentDay} 
+            value={currentDay > 10000000 ? 30 : currentDay} 
             onChange={(e) => {
               setCurrentDay(Number(e.target.value));
             }}
             className="sim-slider"
           />
-          <div className="sim-day-badge">Day {currentDay}</div>
+          <div className="sim-day-badge">
+            {currentDay > 10000000 ? 'Real Time' : `Day ${currentDay}`}
+          </div>
         </div>
 
         {/* Walkthrough Hotspots */}
@@ -495,7 +543,7 @@ function App() {
           {/* Wish List Main Panel */}
           <div className="wishlist-section">
             <div className="section-header">
-              <h2 className="section-title">Active Wishes (Day {currentDay})</h2>
+              <h2 className="section-title">Active Wishes ({currentDay > 10000000 ? 'Real Time' : `Day ${currentDay}`})</h2>
               <button className="btn-add-wish" onClick={() => { playTapSound(); setShowAddModal(true); }}>
                 <span>+</span> Snap New Wish
               </button>
@@ -511,7 +559,13 @@ function App() {
               ) : (
                 processedWishes.map(wish => {
                   const isExpanded = !!expandedTimelines[wish.id];
-                  const daysHeld = currentDay - wish.firstLoggedDay;
+                  let daysHeld = 0;
+                  if (wish.firstLoggedDay > 10000000) {
+                    const diffMs = Math.max(0, currentDay - wish.firstLoggedDay);
+                    daysHeld = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+                  } else {
+                    daysHeld = Math.max(0, currentDay - wish.firstLoggedDay);
+                  }
                   
                   return (
                     <div key={wish.id} className="wish-card">
@@ -527,7 +581,7 @@ function App() {
                           <div className="wish-meta">
                             <span className="meta-pill highlight">🔄 Reps: {wish.repetitionCount}</span>
                             <span className="meta-pill">📅 Held: {daysHeld}d</span>
-                            <span className="meta-pill">⏳ Born: Day {wish.firstLoggedDay}</span>
+                            <span className="meta-pill">⏳ Born: {wish.firstLoggedDay > 10000000 ? formatShortDate(wish.firstLoggedDay) : `Day ${wish.firstLoggedDay}`}</span>
                           </div>
                         </div>
 
@@ -551,7 +605,7 @@ function App() {
                             {wish.activeLogs.map((log, index) => (
                               <div key={index} className="timeline-entry">
                                 <div className="entry-header">
-                                  <span className="entry-day">Day {log.day}</span>
+                                  <span className="entry-day">{log.dateStr || `Day ${log.day}`}</span>
                                   <span className="entry-emotion" title={EMOTIONS.find(e => e.emoji === log.emotion)?.label}>
                                     {log.emotion}
                                   </span>
