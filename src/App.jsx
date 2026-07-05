@@ -80,8 +80,7 @@ function App() {
   });
 
   const [currentDay, setCurrentDay] = useState(() => {
-    const saved = localStorage.getItem('quicksnap_current_day');
-    return saved ? Number(saved) : Date.now();
+    return Date.now();
   });
 
   const [budget, setBudget] = useState(() => {
@@ -460,94 +459,7 @@ function App() {
         </div>
       </header>
 
-      {/* SIMULATION SANDBOX CONTROLLER */}
-      <section className="sim-sandbox">
-        <div className="sim-header">
-          <div className="sim-title">
-            <span>📅</span>
-            <span>{currentDay > 10000000 ? 'Real Time Mode (Active)' : 'Simulated Time Sandbox'}</span>
-          </div>
-          <div className="sim-actions">
-            {currentDay <= 10000000 && (
-              <button 
-                className="btn-sim-reset" 
-                style={{ background: 'var(--primary)', color: 'white', borderColor: 'var(--primary)' }}
-                onClick={() => { playTapSound(); setCurrentDay(Date.now()); }}
-              >
-                🕒 Switch to Real Time
-              </button>
-            )}
-            <button className="btn-sim-reset" onClick={handleResetWalkthrough}>
-              🔄 Reset to Demo
-            </button>
-          </div>
-        </div>
-        
-        <div className="sim-slider-container">
-          <input 
-            type="range" 
-            min="1" 
-            max="30" 
-            value={currentDay > 10000000 ? 30 : currentDay} 
-            onChange={(e) => {
-              setCurrentDay(Number(e.target.value));
-            }}
-            className="sim-slider"
-          />
-          <div className="sim-day-badge">
-            {currentDay > 10000000 ? 'Real Time' : `Day ${currentDay}`}
-          </div>
-        </div>
 
-        {/* Walkthrough Hotspots */}
-        <div className="walkthrough-hotspots">
-          <span style={{ fontSize: '11px', color: 'var(--text-muted)', alignSelf: 'center', marginRight: '4px' }}>
-            Walkthrough Hotspots:
-          </span>
-          <button 
-            className={`hotspot-btn ${currentDay === 1 ? 'active' : ''}`}
-            onClick={() => { playTapSound(); setCurrentDay(1); }}
-          >
-            5 Jul (Demo)
-          </button>
-          <button 
-            className={`hotspot-btn ${currentDay === 3 ? 'active' : ''}`}
-            onClick={() => { playTapSound(); setCurrentDay(3); }}
-          >
-            Day 3 (Add Printer)
-          </button>
-          <button 
-            className={`hotspot-btn ${currentDay === 8 ? 'active' : ''}`}
-            onClick={() => { playTapSound(); setCurrentDay(8); }}
-          >
-            19 July (Bike)
-          </button>
-          <button 
-            className={`hotspot-btn ${currentDay === 15 ? 'active' : ''}`}
-            onClick={() => { playTapSound(); setCurrentDay(15); }}
-          >
-            Day 15 (Bike Rep 3)
-          </button>
-          <button 
-            className={`hotspot-btn ${currentDay === 17 ? 'active' : ''}`}
-            onClick={() => { playTapSound(); setCurrentDay(17); }}
-          >
-            Day 17 (Add Books)
-          </button>
-          <button 
-            className={`hotspot-btn ${currentDay === 22 ? 'active' : ''}`}
-            onClick={() => { playTapSound(); setCurrentDay(22); }}
-          >
-            Day 22 (Car Rep 2)
-          </button>
-          <button 
-            className={`hotspot-btn ${currentDay === 28 ? 'active' : ''}`}
-            onClick={() => { playTapSound(); setCurrentDay(28); }}
-          >
-            Day 28 (Decision Day)
-          </button>
-        </div>
-      </section>
 
       {/* DASHBOARD TABS GRID */}
       {activeTab === 'wishlist' && (
@@ -556,7 +468,7 @@ function App() {
           {/* Wish List Main Panel */}
           <div className="wishlist-section">
             <div className="section-header">
-              <h2 className="section-title">Active Wishes ({currentDay > 10000000 ? 'Real Time' : `Day ${currentDay}`})</h2>
+              <h2 className="section-title">Active Wishes (Real Time)</h2>
               <button className="btn-add-wish" onClick={() => { playTapSound(); setShowAddModal(true); }}>
                 <span>+</span> Snap New Wish
               </button>
@@ -567,7 +479,7 @@ function App() {
                 <div className="empty-state">
                   <div className="empty-icon">📭</div>
                   <h3>No wishes logged yet.</h3>
-                  <p>Change simulated time or click "Snap New Wish" to log a product or hobby need!</p>
+                  <p>Click "Snap New Wish" to log a product or hobby need!</p>
                 </div>
               ) : (
                 processedWishes.map(wish => {
@@ -962,7 +874,7 @@ function App() {
             </div>
             
             <p style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
-              Documenting another occurrence of the need for **{reminderTargetWish.name}** on Simulated Day {currentDay}.
+              Documenting another occurrence of the need for **{reminderTargetWish.name}**.
             </p>
 
             <form onSubmit={handleCreateReminderLog} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
