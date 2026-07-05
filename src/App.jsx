@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import './App.css'
 import { calculatePriorityScore, knapsack01 } from './utils/optimizer'
 import { playTapSound, playSuccessChime, playAlertSound } from './utils/sounds'
+import quickSnapLogo from './assets/QuickSnap.png'
 
 // Predefined emotions for Quick Snap
 const EMOTIONS = [
@@ -360,7 +361,7 @@ function App() {
       {/* HEADER */}
       <header className="app-header">
         <div className="brand">
-          <span className="brand-icon">⚡</span>
+          <img src={quickSnapLogo} className="brand-logo" alt="Quick Snap Logo" />
           <h1>Quick Snap</h1>
         </div>
         
