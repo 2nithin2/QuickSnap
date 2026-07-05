@@ -443,8 +443,8 @@ function App() {
             {sheetUrl && (
               <span 
                 className={`sync-cloud-badge ${syncStatus}`} 
-                title={syncMessage || 'Google Sheets Sync Connected'}
-                onClick={() => { playTapSound(); pushToGoogleSheets(wishes, sheetUrl); }}
+                title={syncMessage || 'Google Sheets Sync Connected - Click to Pull latest data'}
+                onClick={() => { playTapSound(); pullFromGoogleSheets(sheetUrl); }}
               >
                 {syncStatus === 'syncing' ? '⏳' : syncStatus === 'success' ? '🟢' : syncStatus === 'error' ? '🔴' : '☁️'}
               </span>
