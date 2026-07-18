@@ -220,17 +220,21 @@ function App() {
   }, [sheetUrl]);
 
   // --- Google Sheets HTTP Handlers ---
-  const pushToGoogleSheets = async (wishesToSync, url) => {
+  const pushToGoogleSheets = async (wishesToSync, activitiesToSync, url) => {
     if (!url) return;
     setSyncStatus('syncing');
     setSyncMessage('Uploading data to Google Sheets...');
     try {
+      const payload = {
+        wishes: wishesToSync,
+        activities: activitiesToSync
+      };
       const response = await fetch(url, {
         method: 'POST',
         headers: {
           'Content-Type': 'text/plain;charset=utf-8'
         },
-        body: JSON.stringify(wishesToSync)
+        body: JSON.stringify(payload)
       });
       const result = await response.json();
       if (result.status === 'success') {
@@ -255,13 +259,22 @@ function App() {
       const response = await fetch(url);
       const data = await response.json();
       if (Array.isArray(data)) {
+        // Fallback for old Apps Script version returning plain wishes array
         setWishes(data);
         setSyncStatus('success');
         setSyncMessage('Loaded wishes successfully!');
         setTimeout(() => setSyncStatus('idle'), 3000);
         playSuccessChime();
+      } else if (data && typeof data === 'object') {
+        // New dual-sheet format returning { wishes, activities }
+        if (Array.isArray(data.wishes)) setWishes(data.wishes);
+        if (Array.isArray(data.activities)) setActivities(data.activities);
+        setSyncStatus('success');
+        setSyncMessage('Loaded wishes and activities successfully!');
+        setTimeout(() => setSyncStatus('idle'), 3000);
+        playSuccessChime();
       } else {
-        throw new Error('Returned data is not a valid wishlist array.');
+        throw new Error('Returned data is not in a valid sync format.');
       }
     } catch (error) {
       console.error(error);
@@ -286,11 +299,11 @@ function App() {
   useEffect(() => {
     if (sheetUrl && initialPullDone.current) {
       const timer = setTimeout(() => {
-        pushToGoogleSheets(wishes, sheetUrl);
+        pushToGoogleSheets(wishes, activities, sheetUrl);
       }, 2000);
       return () => clearTimeout(timer);
     }
-  }, [wishes, sheetUrl]);
+  }, [wishes, activities, sheetUrl]);
 
   // --- Helper: Format Currency in INR ---
   const formatINR = (value) => {
@@ -1911,7 +1924,7 @@ function App() {
                   type="button"
                   className="btn-secondary" 
                   style={{ flex: 1, padding: '8px 12px', fontSize: '13px' }}
-                  onClick={() => pushToGoogleSheets(wishes, tempSheetUrl)}
+                  onClick={() => pushToGoogleSheets(wishes, activities, tempSheetUrl)}
                   disabled={!tempSheetUrl || syncStatus === 'syncing'}
                 >
                   📤 Push Local Data
