@@ -1063,3 +1063,512 @@
     justify-content: center;
   }
 }
+
+/* --- QuickSnap Life OS Additions --- */
+
+.os-badge {
+  font-size: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: white;
+  padding: 2px 6px;
+  border-radius: 6px;
+  vertical-align: middle;
+  margin-left: 6px;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.welcome-banner {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.05), rgba(5, 150, 105, 0.05));
+  border: 1px solid var(--border-color);
+  padding: 20px 24px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.welcome-banner h2 {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.welcome-banner p {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 768px) {
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.home-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panel-header h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.overall-streak {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.panel-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: -10px 0 4px 0;
+}
+
+/* Life Battery Styles */
+.battery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 480px) {
+  .battery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.battery-card {
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.2s;
+}
+
+.battery-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.battery-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.battery-emoji {
+  font-size: 24px;
+}
+
+.battery-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.battery-label {
+  font-size: 11px;
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+/* Visual Battery Bar */
+.battery-visual-container {
+  display: flex;
+  align-items: center;
+}
+
+.battery-body {
+  position: relative;
+  flex-grow: 1;
+  height: 24px;
+  background: #e2e8f0;
+  border: 2px solid #94a3b8;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 1px;
+}
+
+.battery-cap {
+  width: 4px;
+  height: 10px;
+  background: #94a3b8;
+  border-radius: 0 3px 3px 0;
+  margin-left: -2px;
+  z-index: 10;
+}
+
+.battery-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.4s ease-out;
+}
+
+.battery-pct {
+  position: absolute;
+  right: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+/* Checklist widget style */
+.card-checklist {
+  border-top: 4px solid var(--primary);
+}
+
+.checklist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.checklist-item:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.checklist-item.completed {
+  background: rgba(16, 185, 129, 0.05);
+  border-color: rgba(16, 185, 129, 0.2);
+}
+
+.checklist-item.completed .checkbox-icon {
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.checkbox-icon {
+  font-size: 16px;
+  color: var(--text-dark);
+  width: 20px;
+}
+
+.checklist-text {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  flex-grow: 1;
+}
+
+.add-quick-log {
+  font-size: 11px;
+  color: var(--primary);
+  font-weight: 700;
+  background: rgba(37, 99, 235, 0.08);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+/* Recommendations styling */
+.recommendation-panel {
+  background: rgba(245, 158, 11, 0.03);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.rec-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-weight: 850;
+  font-size: 14px;
+}
+
+.rec-badge {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.rec-message {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  font-style: italic;
+}
+
+.btn-rec-action {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-rec-action:hover {
+  filter: brightness(1.05);
+}
+
+/* Wish Card category tag */
+.wish-category-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  display: inline-block;
+  margin-left: 8px;
+  text-transform: uppercase;
+}
+
+/* Activity card */
+.activity-card-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s;
+}
+
+.activity-card-item:hover {
+  border-color: #cbd5e1;
+  box-shadow: var(--shadow-md);
+}
+
+.activity-main-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.activity-name-row {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  gap: 6px;
+}
+
+.activity-dur-badge {
+  font-size: 11px;
+  background: #f1f5f9;
+  color: var(--text-muted);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.activity-cats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.act-cat-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.activity-note {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  font-style: italic;
+}
+
+.activity-energy {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.energy-val {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.energy-lbl {
+  font-size: 9px;
+  text-transform: uppercase;
+  color: var(--text-dark);
+  font-weight: 700;
+}
+
+.activity-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 8px;
+}
+
+.activity-date {
+  font-size: 11px;
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.btn-delete-act {
+  background: transparent;
+  border: none;
+  color: var(--danger);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  padding: 0;
+}
+
+.btn-delete-act:hover {
+  text-decoration: underline;
+}
+
+/* Presets Grid */
+.presets-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.preset-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s;
+}
+
+.preset-btn:hover {
+  background: rgba(37, 99, 235, 0.04);
+  border-color: var(--primary-light);
+}
+
+.preset-emoji {
+  font-size: 20px;
+}
+
+.preset-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.preset-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.preset-meta {
+  font-size: 10px;
+  color: var(--text-dark);
+}
+
+/* Radar SVG Chart and Ratings */
+.radar-chart-panel {
+  padding: 20px;
+}
+
+.balance-wheel-svg circle {
+  transition: r 0.3s;
+}
+
+.balance-wheel-svg polygon {
+  transition: points 0.4s ease-out;
+}
+
+/* Purchase Button on Wish Card */
+.btn-purchase {
+  background: rgba(37, 99, 235, 0.06);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  color: var(--primary);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 650;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-purchase:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* Quick Generator checkmarks */
+.btn-complete-quick-act {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn-complete-quick-act:hover {
+  filter: brightness(1.05);
+}
+
