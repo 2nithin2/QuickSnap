@@ -1317,7 +1317,7 @@ function App() {
             <p>Observe the geometry of your life balance. Keep the wheel as round as possible to avoid burnout.</p>
           </div>
 
-          <div className="insights-grid" style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '24px' }}>
+          <div className="insights-grid">
             
             {/* Radar Wheel */}
             <div className="chart-card radar-chart-panel" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
@@ -1658,7 +1658,7 @@ function App() {
       {/* -------------------- ARCHIVE TAB -------------------- */}
       {activeTab === 'archive' && (
         <div className="analytics-tab">
-          <div className="archive-navigation" style={{ display: 'flex', gap: '12px', borderBottom: '1px solid #e2e8f0', paddingBottom: '12px', marginBottom: '16px' }}>
+          <div className="archive-navigation" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', borderBottom: '1px solid #e2e8f0', paddingBottom: '12px', marginBottom: '16px' }}>
             <button 
               className={`nav-tab ${archiveSubTab === 'wishes' ? 'active' : ''}`}
               onClick={() => setArchiveSubTab('wishes')}

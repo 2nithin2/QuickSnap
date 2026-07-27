@@ -266,12 +266,13 @@
 /* Tab Switcher */
 .tab-navigation {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   background: #f1f5f9;
   padding: 4px;
   border-radius: 12px;
   border: 1px solid var(--border-color);
-  width: fit-content;
+  max-width: 100%;
 }
 
 .nav-tab {
@@ -347,6 +348,27 @@
 .btn-add-wish:hover {
   transform: translateY(-1px);
   box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+}
+
+.btn-add-activity {
+  background: linear-gradient(135deg, var(--accent), #047857);
+  border: none;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
+}
+
+.btn-add-activity:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.25);
 }
 
 .wishes-list {
@@ -844,6 +866,7 @@
   border-radius: 10px;
   background: #f8fafc;
   border: 1px solid var(--border-color);
+  flex-wrap: wrap;
 }
 
 .rec-item.selected {
@@ -1572,3 +1595,28 @@
   filter: brightness(1.05);
 }
 
+
+ @ m e d i a   ( m a x - w i d t h :   4 8 0 p x )   { 
+     . a p p - h e a d e r   { 
+         f l e x - d i r e c t i o n :   c o l u m n ; 
+         a l i g n - i t e m s :   s t r e t c h ; 
+     } 
+     . h e a d e r - a c t i o n s   { 
+         j u s t i f y - c o n t e n t :   s p a c e - b e t w e e n ; 
+     } 
+ } 
+  
+ 
+ . i n s i g h t s - g r i d   { 
+     d i s p l a y :   g r i d ; 
+     g r i d - t e m p l a t e - c o l u m n s :   1 . 2 f r   1 f r ; 
+     g a p :   2 4 p x ; 
+ } 
+ 
+ @ m e d i a   ( m a x - w i d t h :   7 6 8 p x )   { 
+     . i n s i g h t s - g r i d   { 
+         g r i d - t e m p l a t e - c o l u m n s :   1 f r ; 
+     } 
+ } 
+  
+ 
