@@ -1,6 +1,6 @@
 # QuickSnap — Life OS
 
-A personal decision-making and life-balance app built with **React + Vite**. QuickSnap combines a psychological principle (**Delayed Gratification**) with a classic DSA algorithm (**0/1 Knapsack Dynamic Programming**) to reduce impulse buying and balance daily recovery.
+A personal everyday idea turned into a working app — built with **React + Vite** to make smarter purchase and life-balance decisions. QuickSnap combines a psychological principle (**Delayed Gratification**) with a classic DSA algorithm (**0/1 Knapsack Dynamic Programming**) to reduce impulse buying and balance daily recovery.
 
 ## Core Idea
 
